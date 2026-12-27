@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virsa Sikh History Museum</title>
+<meta name="description" content="A 3D walk-through museum website about Sikh history in the time of Guru Gobind Singh Ji. Visitors scroll, drag or swipe along a curved white corridor of paintings, step up to one, and open its story. Six rooms, 48 exhibits, a timeline, an index, info and help pages. Also called a virtual exhibition or online gallery about the Chaar Sahibzade, Anandpur Sahib, Sarsa, Sirhind and the Khalsa.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light;--wall:#f3f2f0;--bar:#e6e4e2e0;--ink:#2a2422;--soft:#6a6461;--line:#2a242226;--slab:#dfddda;--pill:#211a18;--pillink:#f6f4f1;--title:'Smooch Sans','Barlow Condensed',Impact,sans-serif;--serif:Besley,'Century Schoolbook',Georgia,serif;--mono:'Space Mono',ui-monospace,Menlo,monospace}
+:root.night{color-scheme:dark;--wall:#1d1b1a;--bar:#1a1817e0;--ink:#efebe6;--soft:#b0a9a3;--line:#efebe62e;--slab:#33302e;--pill:#f1ede8;--pillink:#1d1917}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.55 var(--serif);overflow-x:clip}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-family:var(--title);font-weight:600;line-height:1;text-transform:uppercase;margin:0;letter-spacing:.01em}
+.m{font:400 13px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.btn{background:var(--pill);color:var(--pillink);border-radius:99px;min-height:46px;padding:0 24px;font:700 13px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:20;height:66px;display:flex;align-items:center;gap:26px;padding:0 30px;background:var(--bar);backdrop-filter:blur(10px)}
+.logo{display:block;width:38px;height:30px;flex:none}.logo svg{display:block;width:100%;height:100%}
+header nav{display:flex;gap:18px}header nav a{color:var(--soft);text-decoration:none;padding:10px 0}header nav a:hover,header nav a.on{color:var(--ink)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--soft)}
+.find{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;height:36px;padding:0 14px;width:200px}
+.find input{border:0;background:none;outline:0;width:100%;font-size:16px}.find input::placeholder{color:var(--soft);opacity:1}.find:focus-within{border-color:var(--ink)}
+.find kbd{font:12px var(--mono);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+#cur{border:1px solid var(--line);border-radius:99px;height:36px;width:104px;background:transparent;padding:0 8px;font:13px var(--mono);margin-right:4px}#cur option{color:#222;background:#fff}
+.ic{width:36px;height:44px;display:grid;place-items:center;position:relative}.ic:hover{color:var(--ink)}.ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5}
+.ic b{font:400 13px var(--mono)}#savedb{display:flex;gap:5px;align-items:center;justify-content:center;width:auto;padding:0 4px}
+#menub{display:none}
+.mode{position:fixed;z-index:15;top:80px;right:30px;display:flex;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--wall) 65%,transparent);padding:2px}
+.mode a{font:700 12px/1 var(--mono);letter-spacing:.09em;text-decoration:none;color:var(--soft);padding:8px 13px;border-radius:99px;position:relative}.mode a::after{content:"";position:absolute;inset:-9px 0}.mode a.on{background:var(--pill);color:var(--pillink)}
+@media(max-width:900px){header{height:58px;padding:0 8px 0 16px}header nav,.find kbd{display:none}#menub{display:grid}.find{width:min(36vw,190px)}.mode{top:68px;right:16px}#cur{display:none}
+header.open{height:100dvh;align-items:flex-start;flex-wrap:wrap;align-content:flex-start;padding-top:7px;background:var(--wall)}header.open .logo{margin-top:7px}header.open nav{display:grid;gap:0;order:3;width:100%;padding:24px 8px}header.open nav a{font:600 52px/1.2 var(--title);text-transform:uppercase;color:var(--ink);padding:4px 0}}
+</style>
+<header id="head">
+  <a class="logo" href="#gallery" aria-label="Virsa museum, back to the gallery"><svg viewBox="0 0 38 30" fill="currentColor"><path d="M1 4h9v4h4V2h10v7h4V5h9v10h-3v13H22v-7h-6v7H4V16H1z"/><path d="M9 13h6v3H9zM23 13h6v3h-6z" fill="var(--wall)"/></svg></a>
+  <nav id="nav"><a href="#index">Index</a><a href="#exhibits">Exhibits</a><a href="#info">Info</a><a href="#timeline">Timeline</a><a href="#help">Help</a></nav>
+  <div class="tools">
+    <label class="find"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search the museum"><kbd>/</kbd></label>
+    <select id="cur" aria-label="Walk to a room"></select>
+    <button class="ic" id="light" aria-label="Switch gallery lights"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="4.5"/><path d="M10 1v2M10 17v2M1 10h2M17 10h2M4 4l1 1M15 15l1 1M4 16l1-1M15 5l1-1"/></svg></button>
+    <button class="ic" id="savedb" aria-label="My tour"><svg viewBox="0 0 20 20"><path d="M4 2h12v16l-6-5-6 5z"/></svg><b id="cartn">0</b></button>
+    <button class="ic" id="menub" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 20 20"><path d="M2 6h16M2 13h16"/></svg></button>
+  </div>
+</header>
+<div class="mode" role="group" aria-label="View"><a href="#gallery">GALLERY</a><a href="#exhibits">GRID</a></div>
+
+<style>
+#gallery{position:relative;height:100vh;height:100dvh;min-height:300px;overflow:hidden;background:#eceae7;user-select:none;-webkit-user-select:none}
+.night #gallery{background:#1d1b1a}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}#gl.drag{cursor:grabbing}#gl.hit{cursor:pointer}
+.hud{position:absolute;left:0;right:0;bottom:10.5%;text-align:center;pointer-events:none;display:grid;justify-items:center;gap:7px}
+.hud p{margin:0;font:400 12px/1.3 var(--mono);letter-spacing:.17em;color:var(--soft)}
+.hud h1{font-size:44px;font-weight:600;transition:opacity .22s;padding:0 16px}.hud h1.off{opacity:0}
+.hud button{pointer-events:auto;font:400 13px/1.3 var(--mono);letter-spacing:.15em;border-bottom:1px solid var(--soft);padding:4px 0;position:relative}.hud button::after{content:"";position:absolute;inset:-10px -20px}
+.steps{position:absolute;right:30px;bottom:15.5%;display:flex;gap:10px}.steps button{width:46px;height:46px;border:1px solid color-mix(in srgb,var(--ink) 38%,transparent);border-radius:50%;font:16px var(--mono);transition:background .2s,color .2s}.steps button:hover{background:var(--pill);color:var(--pillink)}
+.hint{position:absolute;right:30px;bottom:5.5%;margin:0;text-align:right;font:400 12px/1.9 var(--mono);letter-spacing:.13em;color:var(--soft);pointer-events:none;white-space:pre-line}
+#tip{position:fixed;z-index:12;left:0;top:0;pointer-events:none;background:#211a18f0;color:#f6f4f1;font:700 12px/1 var(--mono);letter-spacing:.11em;padding:9px 13px;border-radius:99px;opacity:0;transition:opacity .22s;white-space:nowrap}#tip.on{opacity:1}
+@media(hover:none){#tip{display:none}}
+@media(max-width:900px){.hud{bottom:max(112px,15%)}.hud h1{font-size:40px}.steps{right:0;left:0;bottom:46px;justify-content:center;gap:14px}.hint{right:0;left:0;bottom:8px;text-align:center;font-size:12px;letter-spacing:.05em;line-height:1.4}}
+@media(max-height:520px){.hud{bottom:18px;gap:2px}.hud h1{font-size:30px}.steps{left:auto;right:20px;bottom:20px}.hint{display:none}}
+</style>
+<main id="gallery" class="view">
+  <canvas id="gl" tabindex="0" role="application" aria-label="3D gallery corridor. Use the arrow keys to walk, Enter to look closer, Escape to step back."></canvas>
+  <div class="hud"><p>YOU ARE WALKING PAST</p><h1 id="ttl" aria-live="polite">THE TENTH GURU</h1><button id="enter">ENTER THE ROOM →</button></div>
+  <div class="steps"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+  <p class="hint" id="hint"></p>
+</main>
+<div id="tip" aria-hidden="true"></div>
+
+<style>
+.page{padding:140px 30px 90px;min-height:80vh;max-width:1500px;margin:auto}
+.page>h2{font-size:clamp(52px,8vw,112px);line-height:.92}.lead{max-width:60ch;margin:18px 0 44px;color:var(--soft)}
+.trip>div{min-width:0}.ph.trip{place-items:stretch;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0}.trip img{width:100%;height:100%;object-fit:cover;display:block}
+.row.t{grid-template-columns:200px minmax(0,2fr) minmax(0,2fr)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:52px 34px;align-items:end}
+.card{text-align:left;display:block;width:100%}.card .ph{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.card:hover .ph{transform:translateY(-6px)}
+.card strong{display:block;font-weight:500;margin-top:14px;line-height:1.35}.card em{color:var(--soft)}.card .m{display:block;margin-top:4px}
+.ph{position:relative;width:100%;overflow:hidden;display:grid;place-items:center}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph span{position:absolute;left:14px;top:12px;font:700 13px/1.4 var(--mono)}.ph span+span{top:auto;bottom:12px;font-weight:400}.ph svg{width:52px;fill:none;stroke:currentColor;stroke-width:1.5}
+.rows{border-top:1px solid var(--line)}.row{display:grid;grid-template-columns:56px minmax(0,2fr) minmax(0,2fr) minmax(0,1.4fr) 90px;gap:16px;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .25s}.row:hover{padding-left:14px}.row .m:last-child{text-align:right}
+.rowh{font-size:44px;margin:56px 0 14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:50px;margin-top:60px;align-items:start}.two h3{font-size:36px;margin-bottom:12px}.two p{max-width:58ch;margin:0 0 18px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:20px 0;font:600 30px/1.1 var(--title);text-transform:uppercase}details p{margin:0 0 24px;max-width:62ch}
+@media(max-width:900px){.page{padding:124px 16px 70px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 18px;align-items:start}.two{grid-template-columns:minmax(0,1fr);gap:36px}.row{grid-template-columns:36px minmax(0,1fr) auto}.row:not(.t) :nth-child(3),.row :nth-child(4){display:none}.row.t{grid-template-columns:110px minmax(0,1fr);row-gap:2px}.row.t :nth-child(3){grid-column:2}}
+</style>
+<section id="exhibits" class="view page" hidden></section>
+<section id="index" class="view page" hidden></section>
+<section id="collection" class="view page" hidden></section>
+<section id="timeline" class="view page" hidden></section>
+<section id="info" class="view page" hidden>
+  <h2>A museum you walk through</h2>
+  <p class="lead">Virsa means heritage. This museum follows the life of Guru Gobind Singh Ji, the four Sahibzade and the Khalsa, from Patna Sahib in 1666 to Sirhind in 1710.</p>
+  <div id="infovid"></div>
+  <div class="two"><div><h3>The rooms</h3><p>There are six: the Tenth Guru, the Chaar Sahibzade, the leaving of Anandpur Sahib, the Sarsa and Chamkaur, Sirhind, and the Khalsa. The corridor is a circle, so you can start in any room.</p><h3>The dates</h3><p>Sources differ on the winter of the evacuation. Many give December 1704, others December 1705, and the day changes with the calendar used. This museum uses December 1704. The ages given for the Sahibzade also vary a little between sources.</p><h3>The pictures</h3><p>These are modern artists’ impressions, and some were made with AI. None is a portrait from life. The same picture may hang in more than one room to accompany a different part of the story.</p></div><div id="infoimg"></div></div>
+</section>
+<section id="help" class="view page" hidden>
+  <h2>Help</h2><p class="lead">How to find your way around the museum.</p>
+  <details open><summary>How do I move around the gallery?</summary><p>Scroll, drag, swipe or use the arrow keys to walk. Choose a painting to step up to it, then choose it again to read its story. Scroll or click away to step back.</p></details>
+  <details><summary>Where should I start?</summary><p>Start with the Tenth Guru and keep walking forward. The rooms follow each other in time until Sirhind, and the last room looks at the Khalsa as a whole.</p></details>
+  <details><summary>How do I keep a list of stories?</summary><p>Open a story and choose Add to my tour. The bookmark at the top of the page opens your list, which is kept in this browser only.</p></details>
+  <details><summary>Why do some dates differ from what I learned?</summary><p>Traditional accounts and later histories do not always agree. Where they differ on the events of December 1704, the Info page explains which date is used here.</p></details>
+  <details><summary>Is there an admission fee?</summary><p>No. Every room and story is open to read.</p></details>
+</section>
+
+<style>
+footer{background:#211a18;color:#efebe6;padding:70px 30px 30px;position:relative;z-index:1}footer .in{max-width:1440px;margin:auto}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:34px}footer a{display:block;padding:6px 0;text-decoration:none}footer a:hover{text-decoration:underline}footer .m{color:#b9b0a9;margin:0 0 8px}
+footer .big{font:600 clamp(90px,42vw,640px)/.78 var(--title);text-transform:uppercase;margin:60px 0 30px;letter-spacing:-.01em}
+footer .end{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;font-size:14px;color:#b9b0a9}footer .end a{display:inline;color:#efebe6;text-decoration:underline}
+@media(max-width:900px){footer{padding:50px 16px 24px}footer .cols{grid-template-columns:1fr 1fr}footer .cols>:first-child{grid-column:1/-1}}
+</style>
+<footer><div class="in">
+  <div class="cols"><div><h2 style="font-size:44px;max-width:11em">The Guru, the Sahibzade and the Khalsa, in one endless room</h2></div>
+  <div><p class="m">Visit</p><a href="#gallery">Gallery</a><a href="#exhibits">Exhibits</a><a href="#timeline">Timeline</a></div>
+  <div><p class="m">About</p><a href="#info">Info</a><a href="#index">Index</a><a href="#help">Help</a></div>
+  <div><p class="m">Contact</p><a href="mailto:hello@virsa.example">hello@virsa.example</a></div></div>
+  <div class="big" aria-hidden="true">Virsa</div>
+  <div class="end"><span>Sample museum name and contact. Pictures are artists’ impressions.</span><span>Crafted by <a href="https://www.instagram.com/buildwithakashhans/">Vainqueur Agency</a></span></div>
+</div></footer>
+
+<style>
+dialog{border:0;padding:0;color:var(--ink);background:var(--wall);max-width:none;max-height:none}dialog::backdrop{background:#211a1866}
+#print{width:100vw;height:100dvh;overflow:auto}#print[open]{animation:in .45s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{opacity:0;transform:scale(1.03)}}
+.pd{min-height:100%;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.pd .art{display:grid;place-items:center;padding:60px;background:radial-gradient(closest-side,#fff 40%,transparent)}.night .pd .art{background:none}
+.pd .txt{padding:110px 50px 50px 20px;align-self:center;max-width:560px}.pd h2{font-size:clamp(46px,5vw,76px)}.pd .price{font:600 40px var(--title);margin:26px 0 14px}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;border:0;padding:0}.sizes label{border:1px solid var(--line);border-radius:99px;min-height:44px;padding:0 18px;display:flex;align-items:center;cursor:pointer;font:13px var(--mono)}.sizes input{position:absolute;opacity:0}.sizes label:has(:checked){background:var(--pill);color:var(--pillink)}.sizes label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.x{position:absolute;right:22px;top:18px;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;font:20px/1 var(--mono);z-index:2;background:var(--wall)}
+.ghost{min-height:46px;padding:0 20px;border:1px solid var(--line);border-radius:99px;font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+#drawer{margin:0 0 0 auto;width:min(430px,100vw);height:100dvh;padding:30px}#drawer[open]{animation:sl .35s cubic-bezier(.2,.8,.2,1)}@keyframes sl{from{transform:translateX(60px);opacity:0}}
+#drawer h2{font-size:46px;margin-bottom:24px}.li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:center}.li i{display:block;height:80px}.li button{min-height:44px;text-decoration:underline;font-size:14px}
+@media(max-width:900px){.pd{grid-template-columns:minmax(0,1fr)}.pd .art{padding:84px 40px 20px}.pd .txt{padding:16px 20px 50px;max-width:none}}
+</style>
+<dialog id="print" aria-label="Exhibit story"></dialog>
+<dialog id="drawer" aria-label="Side panel"></dialog>
+
+<script src="js/three.min.js"></script>
+<script>/* only when opened from a folder, where browsers block pictures in 3D */if(location.protocol==='file:')document.write('<script src="js/offline-images.js"><\/script>')</script>
+<script>
+{
+/* ============================================================
+   PICTURES. Each has a file, its size, an average colour shown while
+   it loads, the part kept in view when cropped (% from the top), and a description.
+   Exhibits below use a picture by its number. To give one exhibit its
+   own picture or video, add it to MEDIA by exhibit number:
+   MEDIA={7:'images/new.jpg'}
+   ============================================================ */
+const MEDIA={};
+const PICS=[null,
+ {src:'images/01.jpg',w:736,h:1195,c:'#806957',y:70,alt:"Two young Sahibzade in yellow step feet first through a low door in a fort gate"},
+ {src:'images/02.jpg',w:736,h:979,c:'#746a73',y:45,alt:"Two young Sahibzade raise their fists behind a rising brick wall"},
+ {src:'images/03.jpg',w:736,h:1307,c:'#a07c59',y:30,alt:"Guru Gobind Singh Ji seated with his four sons around him"},
+ {src:'images/04.jpg',w:736,h:1308,c:'#1b1a1c',y:62,alt:"A lone Sikh rider holds a saffron Nishan Sahib under dark clouds"},
+ {src:'images/05.jpg',w:736,h:1037,c:'#699dc8',y:55,alt:"Silhouette of the Guru with a bow on a mountain, a falcon overhead"},
+ {src:'images/06.jpg',w:735,h:985,c:'#908c89',y:50,alt:"A Sikh warrior in blue rides a galloping chestnut horse with sword raised"},
+ {src:'images/07.jpg',w:736,h:736,c:'#777d7f',y:60,alt:"The Guru, his family and Sikhs cross an icy river"},
+ {src:'images/08.jpg',w:735,h:678,c:'#434c58',y:40,alt:"The Guru on a white horse in the flood, Mata Gujri Ji holding two boys"},
+ {src:'images/09.jpg',w:736,h:1104,c:'#75401e',y:15,alt:"Guru Gobind Singh Ji on horseback with a falcon on his hand at sunset"},
+ {src:'images/10.jpg',w:736,h:733,c:'#7a747a',y:60,alt:"Two young Sahibzade being bricked into a wall before the court at Sirhind"},
+ {src:'images/11.jpg',w:720,h:1279,c:'#a9886f',y:82,alt:"Guru Gobind Singh Ji sits on a hillside with his four sons at sunset"},
+ {src:'images/12.jpg',w:736,h:997,c:'#433b37',y:15,alt:"Portrait of Guru Gobind Singh Ji in blue with a falcon"},
+ {src:'images/13.jpg',w:720,h:1279,c:'#486171',y:85,alt:"The Guru leads families out of a fort at night under a crescent moon"},
+ {src:'images/14.jpg',w:736,h:1104,c:'#736361',y:30,alt:"A Nihang Singh in blue sits on a black horse at sunset"},
+ {src:'images/15.jpg',w:736,h:981,c:'#4a3825',y:35,alt:"Guru Gobind Singh Ji sits cleaning a sword, a white falcon and shield beside him"},
+ {src:'images/16.jpg',w:736,h:1104,c:'#7f442c',y:20,alt:"Guru Gobind Singh Ji in cream and red with a golden halo, bow and sword"},
+ {src:'images/17.jpg',w:736,h:1116,c:'#736562',y:15,alt:"Guru Gobind Singh Ji in blue and gold with a falcon on his hand and a Nishan Sahib behind"},
+ {src:'images/18.jpg',w:736,h:952,c:'#685a51',y:35,alt:"Guru Gobind Singh Ji resting against a tree in a misty forest"},
+ {src:'images/19.jpg',w:735,h:1030,c:'#584731',y:20,alt:"Close portrait of Guru Gobind Singh Ji in a jewelled golden turban"},
+ {src:'images/20.jpg',w:736,h:1308,c:'#45545c',y:45,alt:"Silhouette of the Guru seated with a sword before a full moon"}];
+/* ROOMS: name, introduction, banner pictures, then eight exhibits: picture, title, place, date, story.
+   The first five hang on the outer wall, the last three on the inner wall. */
+const COLS=[
+ {n:"THE TENTH GURU",d:"Guru Gobind Singh Ji led the Sikhs from the age of nine. He was a poet, a scholar and a soldier, and he gave the Khalsa its form.",b:[16, 12, 17],e:[
+  [12, "Guru Gobind Singh Ji", "Tenth Guru of the Sikhs", "1666 to 1708", "Guru Gobind Singh Ji became Guru in 1675 and guided the Sikhs for 33 years. In that time he founded the Khalsa, defended Anandpur Sahib, and named the Guru Granth Sahib as the Guru after him."],
+  [5, "Born at Patna Sahib", "Patna, Bihar", "22 December 1666", "He was born to Guru Tegh Bahadur Ji and Mata Gujri Ji and spent his first years in Patna. Takht Sri Patna Sahib stands at his birthplace today."],
+  [17, "The Guru and His Falcon", "Anandpur Sahib", "Late 1600s", "The baaz, a falcon, appears beside the Guru in much of Sikh art. It has come to stand for courage, freedom and a clear eye."],
+  [3, "Guru at Nine", "Anandpur Sahib", "1675", "Kashmiri Pandits came to Guru Tegh Bahadur Ji for help against forced conversion. He was executed in Delhi in November 1675 for refusing to give up his faith, and his young son became the tenth Guru."],
+  [16, "Poet and Scholar", "Paonta Sahib", "1685 to 1688", "At Paonta Sahib, on the bank of the Yamuna, the Guru wrote and kept a court of poets. Jaap Sahib, attributed to him, is still part of the daily prayers of Sikhs."],
+  [6, "The Battle of Bhangani", "Near Paonta Sahib", "September 1688", "A group of hill rajas attacked and were driven back at Bhangani. Pir Budhu Shah, a Muslim saint, brought his own sons and followers to fight on the Guru’s side."],
+  [13, "The Forts of Anandpur", "Anandpur Sahib", "From 1689", "After Bhangani the Guru returned to Anandpur and ringed it with forts. Anandgarh was the strongest, and it held through repeated attacks."],
+  [15, "Zafarnama", "Written in Punjab", "1705", "After losing his sons, the Guru wrote to Emperor Aurangzeb in Persian verse. The Zafarnama, or Epistle of Victory, charges the emperor with breaking the oaths his officers swore on the Quran."]]},
+ {n:"CHAAR SAHIBZADE",d:"The four sons of Guru Gobind Singh Ji all gave their lives within about a week in December 1704.",b:[3, 2, 11],e:[
+  [3, "The Four Brothers", "Anandpur Sahib", "Before 1704", "Ajit Singh, Jujhar Singh, Zorawar Singh and Fateh Singh grew up at Anandpur Sahib. They learned scripture, riding and the use of arms while the town lived under threat."],
+  [11, "Sahibzada Ajit Singh Ji", "Born at Paonta Sahib", "1687 to 1704", "The eldest son was known for his skill with a bow and sword while still in his teens. He asked his father’s leave to go out and fight at Chamkaur, and fell there."],
+  [8, "Mata Gujri Ji", "Mother of the Guru", "1624 to 1704", "Wife of one Guru and mother of the next, Mata Gujri Ji stayed with her two youngest grandsons after the family was separated. She kept them steady through their captivity at Sirhind."],
+  [1, "Sahibzada Zorawar Singh Ji", "Born at Anandpur Sahib", "1696 to 1704", "The third son is usually said to have been nine years old. He answered the governor’s court for himself and his brother, and would not give up his faith."],
+  [2, "Sahibzada Fateh Singh Ji", "Born at Anandpur Sahib", "1699 to 1704", "The youngest son was only about six. Fatehgarh Sahib, the town that grew around the place of his martyrdom, carries his name."],
+  [3, "Sahibzada Jujhar Singh Ji", "Born at Anandpur Sahib", "1691 to 1704", "The second son watched his elder brother fall at Chamkaur and asked to follow him. He was about fourteen."],
+  [10, "The Younger Two", "Sirhind", "26 December 1704", "Zorawar Singh and Fateh Singh are remembered together as the Chhote Sahibzade. They were offered riches to convert and threatened with death, and they refused both."],
+  [17, "Sarbans Daani", "A title of the Guru", "Remembered today", "Sikhs call Guru Gobind Singh Ji Sarbans Daani, the one who gave his whole family. He lost his father, his mother and all four sons."]]},
+ {n:"LEAVING ANANDPUR",d:"A long siege, an oath of safe passage, and a cold night in December.",b:[13, 4, 9],e:[
+  [13, "The Long Siege", "Anandpur Sahib", "May to December 1704", "Mughal troops and the forces of the hill rajas surrounded the town for months. Food ran out, and people inside lived on very little."],
+  [4, "The Oath", "Outside the walls", "December 1704", "The besiegers swore that the Guru and his people could leave unharmed. He doubted them, but the hunger was severe and his followers pressed him to accept."],
+  [9, "Riding Out", "Anandpur Sahib", "December 1704", "The Guru left the town he had built and defended for years. Several hundred Sikhs went with him, along with his mother, his family and his four sons."],
+  [8, "The Family in the Cold", "On the road to Ropar", "December 1704", "Mata Gujri Ji travelled with the two youngest boys. Accounts describe a night of wind and winter rain."],
+  [14, "The Rearguard", "Shahi Tibbi", "December 1704", "The oath was broken almost at once. Sikhs turned back to hold off the pursuit so the others could go on. Bhai Udai Singh is remembered as one of those who died there."],
+  [13, "The Night of Departure", "Anandpur Sahib", "December 1704", "The column went out after dark. The night is often given as 20 December, or as 5 December in the old calendar."],
+  [6, "Bhai Jiwan Singh", "A warrior of the Khalsa", "Died 1704", "Born Bhai Jaita, he carried the head of Guru Tegh Bahadur Ji from Delhi to Anandpur in 1675. He died in the fighting of December 1704."],
+  [7, "Towards the River", "Between Anandpur and Ropar", "December 1704", "Warriors, women, children and elders reached the Sarsa before daybreak. The water was high and the enemy was close behind."]]},
+ {n:"THE SARSA",d:"A river in flood split the Guru’s family. He went on to Chamkaur with forty Sikhs.",b:[7, 8, 18],e:[
+  [7, "The River in Flood", "The Sarsa", "December 1704", "The Sarsa is a seasonal stream, but that night it was swollen with rain. Many Sikhs died in the icy water or in the fighting on its banks."],
+  [8, "Parivar Vichhora", "The Sarsa, near Ropar", "December 1704", "Parivar Vichhora means the parting of the family. Mata Gujri Ji and the two younger sons were cut off from the Guru, and a gurdwara marks the place."],
+  [13, "What the River Took", "The Sarsa", "December 1704", "Books and manuscripts from the Guru’s court were being carried out of Anandpur. By tradition, a great part of them was lost in the crossing."],
+  [20, "Forty at Chamkaur", "Chamkaur Sahib", "December 1704", "The Guru reached Chamkaur with his two elder sons and about forty Sikhs. They took shelter in a mud-walled house and prepared to defend it."],
+  [4, "The Battle of Chamkaur", "Chamkaur Sahib", "December 1704", "The small group faced an army many times its size. They went out in groups of a few at a time and fought until nearly all had fallen."],
+  [3, "The Elder Sahibzade", "Chamkaur Sahib", "December 1704", "Ajit Singh and Jujhar Singh each asked to go out and fight. Both were killed the same day, as their father watched from the house."],
+  [18, "Machhiwara", "The Machhiwara forest", "December 1704", "The Sikhs who remained told the Guru to leave so that the Khalsa would survive. He walked alone into the Machhiwara forest, and three companions later found him there."],
+  [8, "Betrayed", "Village of Kheri", "December 1704", "Gangu, once a cook in the Guru’s household, took in Mata Gujri Ji and the boys. He then informed on them, and they were arrested and taken to Sirhind."]]},
+ {n:"SIRHIND",d:"Mata Gujri Ji and the two youngest Sahibzade were held here in the last days of December 1704.",b:[1, 10, 2],e:[
+  [1, "The Small Door", "The court at Sirhind", "December 1704", "By tradition, the boys were made to enter through a low door so that they would bow to the governor. They put their feet through first and walked in with their heads high."],
+  [10, "Before Wazir Khan", "The court at Sirhind", "December 1704", "Wazir Khan, the governor of Sirhind, offered the boys wealth and honour if they gave up their faith. They answered that they would not."],
+  [2, "The Wall", "Sirhind", "26 December 1704", "The two boys were sentenced to be bricked up alive. Sikh memory holds that they met it calling out the jaikara, the Sikh cry of victory."],
+  [8, "Thanda Burj", "The Cold Tower, Sirhind", "December 1704", "The boys and their grandmother were kept in a tower built to catch cool summer air, in the middle of winter. Mata Gujri Ji died there on the day her grandsons were killed."],
+  [10, "A Voice for Mercy", "The court at Sirhind", "December 1704", "Sher Mohammad Khan, the Nawab of Malerkotla, had fought against the Guru. He still protested that killing children was against Islam. Sikhs have honoured Malerkotla for it ever since."],
+  [2, "Baba Moti Ram Mehra", "Thanda Burj, Sirhind", "December 1704", "A servant in the governor’s kitchen, he slipped into the tower at night with warm milk for the prisoners. By tradition, he and his family were put to death for it."],
+  [1, "Diwan Todar Mal", "Sirhind", "December 1704", "The governor would sell ground for the cremation only for the gold coins it took to cover it. Todar Mal, a wealthy merchant of the city, laid down the coins and gave all three their last rites."],
+  [11, "Fatehgarh Sahib", "Punjab", "Every December", "Gurdwara Fatehgarh Sahib stands where the boys were martyred. Each December, very large numbers of people come for the Shaheedi Sabha to remember them."]]},
+ {n:"THE KHALSA",d:"Founded in 1699 at Anandpur Sahib, and carried on after the Guru by the whole community.",b:[14, 9, 4],e:[
+  [14, "The Nihang Singhs", "Anandpur Sahib", "A living tradition", "Nihangs, also called Akalis, are the traditional warriors of the Khalsa. They are known for deep blue robes, tall turbans ringed with steel, and skill on horseback."],
+  [9, "Vaisakhi 1699", "Anandpur Sahib", "April 1699", "Before a great gathering, the Guru asked who would give their head. Five men stood up one after another. They became the Panj Pyare, the first of the Khalsa, and the Guru then took amrit from them."],
+  [4, "Nishan Sahib", "The Khalsa flag", "Seen at every gurdwara", "The Nishan Sahib flies above gurdwaras across the world. The modern emblem, the khanda, joins a double-edged sword, a circle and two curved swords."],
+  [6, "Banda Singh Bahadur", "Chappar Chiri, near Sirhind", "May 1710", "The Guru sent Banda Singh Bahadur north from Nanded in 1708. At Chappar Chiri his army defeated and killed Wazir Khan, and the Sikhs took Sirhind."],
+  [19, "Guru Maneyo Granth", "Nanded, Maharashtra", "October 1708", "Before his passing, the Guru ended the line of human Gurus. He told Sikhs to look to the Guru Granth Sahib as their Guru from then on."],
+  [7, "The Forty Liberated Ones", "Muktsar", "1705", "Forty Sikhs who had left the Guru at Anandpur came back with Mai Bhago and died defending him. He forgave them, and they are remembered as the Chali Mukte."],
+  [14, "Hola Mohalla", "Anandpur Sahib", "Every March", "The Guru began this gathering of mock battles, riding and poetry. Nihang Singhs still come to Anandpur Sahib in their thousands for it each spring."],
+  [9, "Damdama Sahib", "Talwandi Sabo, Punjab", "1705 to 1706", "The Guru rested here for months after Muktsar. With Bhai Mani Singh as scribe, he completed the text of the scripture, adding the hymns of Guru Tegh Bahadur Ji."]]}
+];
+const WORKS=[];COLS.forEach((c,ci)=>c.e.forEach(([im,t,a,yr,story],i)=>{const id=ci*8+i+1,p=PICS[im],k=p.w/p.h,h=k>.95?.92:1;WORKS.push({id,ci,t,a,yr,story,p,col:p.c,w:k*h,h,src:MEDIA[id]||p.src})}));
+const $=i=>document.getElementById(i), mod=(a,n)=>((a%n)+n)%n, two=n=>String(n).padStart(2,'0');
+const lum=h=>{const n=parseInt(h.slice(1),16);return(.3*(n>>16)+.59*(n>>8&255)+.11*(n&255))>140?'#211a18':'#ffffff'};
+const isVid=s=>/\.(mp4|webm)$/i.test(s);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('virsa-'+k))||d}catch{return d}}, put=(k,v)=>{try{localStorage.setItem('virsa-'+k,JSON.stringify(v))}catch{}};
+let saved=get('tour',[]);
+
+/* ---------- Pictures for ordinary pages ---------- */
+const pic=(src,alt,ratio,y=50)=>`<div class="ph" style="aspect-ratio:${ratio}">${isVid(src)?`<video src="${src}" muted loop autoplay playsinline></video>`:`<img src="${src}" alt="${alt}" loading="lazy" style="object-position:50% ${y}%">`}</div>`;
+const ph=w=>`<div style="background:${w.col}">${pic(w.src,w.p.alt,w.w/w.h)}</div>`;
+const strip=(n,ratio)=>`<div class="ph trip" style="aspect-ratio:${ratio}">${n.map(i=>`<div style="height:100%;overflow:hidden;position:relative"><img src="${PICS[i].src}" alt="${PICS[i].alt}" style="object-position:50% ${PICS[i].y}%"></div>`).join('')}</div>`;
+const card=w=>`<button class="card" data-w="${w.id}"><div class="hangs" style="width:${Math.min(100,w.w/w.h/.75*100)}%">${ph(w)}</div><strong>${w.t}</strong><em>${w.a}</em><span class="m">${w.yr}</span></button>`;
+
+/* TIMELINE: date, what happened, where, and the exhibit it opens */
+const TIME=[['December 1666','Birth of Guru Gobind Singh Ji','Patna Sahib',2],['November 1675','Guru Tegh Bahadur Ji is executed, and his son becomes Guru','Delhi and Anandpur Sahib',4],['1685 to 1688','The Guru’s court at Paonta','Paonta Sahib',5],['September 1688','Battle of Bhangani','Near Paonta Sahib',6],['April 1699','The Khalsa is founded on Vaisakhi','Anandpur Sahib',42],['May 1704','The long siege begins','Anandpur Sahib',17],['December 1704','The Guru leaves Anandpur Sahib','Anandpur Sahib',22],['December 1704','The family is separated at the river','The Sarsa',26],['December 1704','The two elder Sahibzade fall in battle','Chamkaur Sahib',30],['26 December 1704','Martyrdom of the two younger Sahibzade','Sirhind',35],['1705','The Guru writes the Zafarnama','Punjab',8],['1705','Battle of Muktsar','Muktsar',46],['1705 to 1706','The scripture is completed','Damdama Sahib',48],['October 1708','The Guru Granth Sahib is named Guru','Nanded',45],['May 1710','Banda Singh Bahadur takes Sirhind','Chappar Chiri and Sirhind',44]];
+function draw(){
+  const q=$('q').value.trim().toLowerCase(), hit=WORKS.filter(w=>[w.t,w.a,w.yr,w.story,COLS[w.ci].n].join(' ').toLowerCase().includes(q));
+  $('exhibits').innerHTML=`<h2>${q?'Results':'All exhibits'}</h2><p class="lead">${q?(hit.length?hit.length+(hit.length===1?' exhibit matches':' exhibits match')+' your search.':'Nothing matches that. Try a name, a place or a year.'):'All 48 stories, in the order they hang.'}</p><div class="grid">${hit.map(card).join('')}</div>`;
+  $('index').innerHTML=`<h2>Index</h2>`+COLS.map((c,i)=>`<h3 class="rowh"><a href="#c-${i+1}" style="text-decoration:none">${c.n} →</a></h3><div class="rows">${WORKS.filter(w=>w.ci===i).map(w=>`<button class="row" data-w="${w.id}"><span class="m">${two(w.id)}</span><span>${w.t}</span><em>${w.a}</em><span class="m" style="grid-column:span 2">${w.yr}</span></button>`).join('')}</div>`).join('');
+  $('timeline').innerHTML=`<h2>Timeline</h2><p class="lead">From the birth of the tenth Guru to the taking of Sirhind. Some sources place the events of December 1704 a year later.</p><div class="rows">${TIME.map(t=>`<button class="row t" data-w="${t[3]}"><span class="m">${t[0]}</span><span>${t[1]}</span><em>${t[2]}</em></button>`).join('')}</div>`;
+}
+function collection(i){const c=COLS[i];$('collection').innerHTML=`<h2>${c.n}</h2><p class="lead">${c.d}</p>${strip(c.b,21/9)}<div class="grid" style="margin-top:60px">${WORKS.filter(w=>w.ci===i).map(card).join('')}</div>`}
+$('infovid').innerHTML=strip([7,8],16/9);
+$('infoimg').innerHTML=pic(PICS[12].src,PICS[12].alt,PICS[12].w/PICS[12].h);
+$('cur').innerHTML='<option value="">Rooms</option>'+COLS.map((c,i)=>`<option value="${i}">${c.n}</option>`).join('');
+
+/* ---------- Story page and tour list ---------- */
+function openPrint(id){const w=WORKS[id-1],d=$('print');
+  d.innerHTML=`<button class="x" data-x aria-label="Close">×</button><div class="pd"><div class="art"><div style="width:min(100%,${w.w/w.h*76}vh)">${ph(w)}</div></div><div class="txt"><h2>${w.t}</h2><p class="price">${w.yr}</p><p>${w.a}<br><em>${COLS[w.ci].n}</em></p><p>${w.story}</p><p style="font-size:14px;color:var(--soft);margin-bottom:26px">Picture: a modern artist’s impression, not a portrait from life.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" data-w="${id%48+1}">Next story</button><button class="ghost" data-save="${id}">${saved.includes(id)?'In my tour':'Add to my tour'}</button></div></div></div>`;
+  if(!d.open)d.showModal();d.scrollTop=0}
+function drawer(){const d=$('drawer');
+  d.innerHTML=`<button class="x" data-x aria-label="Close">×</button><h2>My tour</h2>${saved.length?saved.map(id=>{const w=WORKS[id-1];return`<div class="li"><i style="background:${w.col} url(${w.p.src}) 50% ${w.p.y}%/cover"></i><button data-w="${id}" style="text-align:left;text-decoration:none">${w.t}<br><span class="m">${w.yr}</span></button><button data-rm="${id}">Remove</button></div>`}).join(''):'<p>Your tour is empty. Open a story and choose Add to my tour.</p>'}`;if(!d.open)d.showModal()}
+const count=()=>{$('cartn').textContent=saved.length;put('tour',saved)};
+document.addEventListener('click',e=>{const t=e.target.closest('button,a,dialog');if(!t)return;const s=t.dataset;
+  if(t.tagName==='DIALOG'){if(e.target===t)t.close();return}
+  if(s.w){$('drawer').close();openPrint(+s.w)}
+  else if('x' in s)t.closest('dialog').close();
+  else if(s.save){const i=+s.save;saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];count();t.textContent=saved.includes(i)?'In my tour':'Add to my tour'}
+  else if(s.rm){saved=saved.filter(x=>x!==+s.rm);count();drawer()}});
+$('savedb').onclick=drawer;
+let toRoom=i=>location.hash='c-'+(i+1);
+$('cur').onchange=e=>{const v=e.target.value;e.target.value='';if(v!==''){if($('gallery').hidden)location.hash='gallery';toRoom(+v)}};
+$('q').oninput=()=>{draw();if(location.hash!=='#exhibits')location.hash='exhibits'};
+const menu=o=>{$('head').classList.toggle('open',o);$('menub').setAttribute('aria-expanded',o)};
+$('menub').onclick=()=>menu(!$('head').classList.contains('open'));$('nav').onclick=()=>menu(false);
+
+/* ---------- Views ---------- */
+let live=true;
+function route(stay){const h=location.hash.slice(1)||'gallery',m=/^c-([1-6])$/.exec(h);let v=m?'collection':h;
+  if(!$(v)||!$(v).classList.contains('view'))v='gallery';if(m)collection(m[1]-1);
+  document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!==v);
+  document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));
+  document.querySelectorAll('.mode a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(v==='collection'?'exhibits':v)));
+  live=v==='gallery';$('tip').classList.remove('on');menu(false);if(stay!==true)scrollTo(0,0);if(live)dispatchEvent(new Event('resize'))}
+addEventListener('hashchange',route);draw();count();
+
+/* ============================================================
+   THE CORRIDOR. A ring-shaped room: you walk between an inner and
+   an outer curved wall. One unit = the height of a painting.
+   ============================================================ */
+const RO=8.48,RC=7.23,RI=5.31,FLOOR=-1.05,CEIL=1.28,STEP=Math.PI*2/30,INOFF=STEP+.08,YAW=.2105;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, touch=matchMedia('(hover:none)').matches;
+let R;try{R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true})}catch{}
+if(!R){document.querySelector('.mode a').remove();if(!location.hash)location.hash='exhibits';route()}
+else{
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(56.7,1,.05,60);
+const night={value:0};
+/* walls: warm white, with a pool of light behind every painting */
+const wall=(r,side,step,off)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,CEIL-FLOOR,240,1,true),new THREE.ShaderMaterial({side,uniforms:{night,r:{value:r},st:{value:step},off:{value:off}},
+ vertexShader:'varying vec3 p;void main(){p=position;p.y+='+((CEIL+FLOOR)/2).toFixed(4)+';gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`varying vec3 p;uniform float night,r,st,off;void main(){float a=(atan(-p.z,p.x)-off)/st;float x=(fract(a+.5)-.5)*st*r;vec2 d=max(abs(vec2(x,p.y))-vec2(.34,.46),0.);float g=exp(-dot(d*vec2(1.,.62),d*vec2(1.,.62))*7.5);float up=smoothstep(${FLOOR.toFixed(2)},${CEIL.toFixed(2)},p.y);
+ vec3 day=mix(mix(vec3(.938,.931,.919),vec3(.934,.929,.923),up),vec3(1.),g);vec3 dark=mix(vec3(.105,.098,.094),vec3(.29,.275,.26),g*g);
+ float foot=smoothstep(0.,.07,p.y-(${FLOOR.toFixed(2)}));gl_FragColor=vec4(mix(day,dark,night)*mix(.98,1.,foot),1.);}`}));m.position.y=(CEIL+FLOOR)/2;scene.add(m);return m};
+const wOut=wall(RO,THREE.BackSide,STEP,0),wIn=wall(RI,THREE.FrontSide,STEP*2,INOFF);
+const flat=(y,up,d,n)=>{const m=new THREE.Mesh(new THREE.RingGeometry(RI-.02,RO+.02,240,1),new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{night,d:{value:new THREE.Color(d)},n:{value:new THREE.Color(n)}},vertexShader:'varying vec2 q;void main(){q=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 q;uniform float night;uniform vec3 d,n;void main(){float r=length(q);float e=smoothstep(0.,.5,min(${RO}-r,r-${RI}));gl_FragColor=vec4(mix(d,n,night)*mix(${up?'1.03':'.975'},1.,e),1.);}`}));m.rotation.x=-Math.PI/2;m.position.y=y;scene.add(m)};
+flat(FLOOR,0,'#d6d2cd','#13110f');flat(CEIL,1,'#e9e7e5','#171514');
+
+/* textures: drawn placeholders, or your image / video */
+const F=getComputedStyle(document.documentElement),mono=F.getPropertyValue('--mono'),serif=F.getPropertyValue('--serif'),title=F.getPropertyValue('--title');
+const aniso=Math.min(8,R.capabilities.getMaxAnisotropy()),cache=new Map();let dirty=2;
+const canv=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=aniso;return t};
+function face(w){
+  let t;const fit=(iw,ih)=>{const a=iw/ih,b=w.w/w.h;a>b?(t.repeat.set(b/a,1),t.offset.set((1-b/a)/2,0)):(t.repeat.set(1,a/b),t.offset.set(0,(1-a/b)/2));t.ready=true;(t.wait||[]).forEach(f=>f());t.wait=[];dirty=2};
+  if(isVid(w.src)){const v=Object.assign(document.createElement('video'),{src:w.src,muted:true,loop:true,playsInline:true});v.onloadeddata=()=>fit(v.videoWidth,v.videoHeight);t=new THREE.VideoTexture(v);t.v=v;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false}
+  else{t=new THREE.TextureLoader().load((window.OFFLINE||{})[w.src]||w.src,x=>fit(x.image.width,x.image.height));t.anisotropy=aniso;if(!R.capabilities.isWebGL2){t.minFilter=THREE.LinearFilter;t.generateMipmaps=false}}
+  t.wait=[];t.keep=true;return t}
+const label=w=>canv(640,220,c=>{c.fillStyle=nt?'#fff':'#2a2422';c.font='500 38px '+serif;c.fillText(w.t,4,42,632);c.font='italic 400 31px '+serif;c.fillStyle=nt?'#e4ded8':'#6a6461';c.fillText(w.a,4,86,632);c.font='400 25px '+mono;c.fillText(w.yr,4,126,632)});
+const slab=i=>canv(750,1024,(c,W,H)=>{c.fillStyle='#e0dedb';c.fillRect(0,0,W,H);c.fillStyle='#2a2422';let s=132,ln=[],x='';c.font='600 '+s+'px '+title;for(const p of COLS[i].n.split(' ')){const y=x?x+' '+p:p;if(c.measureText(y).width>W-130&&x){ln.push(x);x=p}else x=y}ln.push(x);ln.forEach((l,j)=>c.fillText(l,64,170+j*118));c.font='400 32px '+mono;c.fillStyle='#6a6461';c.fillText('8 STORIES',66,170+ln.length*118-40)});
+const tex=(k,fn)=>{let t=cache.get(k);if(t)cache.delete(k);else t=fn();cache.set(k,t);return t};
+const trim=()=>{while(cache.size>90){const[k,t]=cache.entries().next().value;cache.delete(k);t.dispose()}};
+
+/* things on the walls: outer slots by number k, inner slots by number j */
+const hung=new Map(),box=new THREE.BoxGeometry(1,1,1),pl=new THREE.PlaneGeometry(1,1);
+const what=(inn,n)=>{if(inn){const j=mod(n,18);return{w:WORKS[Math.floor(j/3)*8+5+j%3]}}const k=mod(n,36),c=Math.floor(k/6);return k%6?{w:WORKS[c*8+k%6-1]}:{c}};
+const ang=(inn,n)=>inn?n*2*STEP+INOFF:n*STEP;
+function hang(inn,n){const id=(inn?'i':'o')+n,x=what(inn,n),w=x.w||{w:.76,h:1},g=new THREE.Group(),a=ang(inn,n),r=inn?RI:RO,s=inn?1:-1;
+  const m=x.w?tex('p'+w.src,()=>face(w)):tex('s'+x.c,()=>slab(x.c)),f=new THREE.MeshBasicMaterial(!x.w||m.ready?{map:m}:{color:w.col}),e=new THREE.MeshBasicMaterial({color:x.w?new THREE.Color(w.col).lerp(new THREE.Color('#fff'),.35):'#efedea'});
+  if(x.w&&!m.ready)m.wait.push(()=>{f.map=m;f.color.set('#fff');f.needsUpdate=true});
+  const b=new THREE.Mesh(box,[e,e,e,e,f,e]);b.scale.set(w.w,w.h,.012);b.position.z=.05;b.userData={inn,n,x};g.add(b);
+  if(x.w){const l=new THREE.Mesh(pl,new THREE.MeshBasicMaterial({map:tex('l'+w.id,()=>label(w)),transparent:true}));l.scale.set(.58,.2,1);l.position.set(-w.w/2+.29,-w.h/2-.138,.03);g.add(l);g.userData.l=l}
+  g.position.set(Math.cos(a)*r,.0,-Math.sin(a)*r);g.rotation.y=a+(inn?Math.PI/2:-Math.PI/2);
+  scene.add(g);hung.set(id,g);g.userData.box=b;if(m.v)m.v.play().catch(()=>{})}
+function keep(){const want=new Set(),k0=Math.round(S.a/STEP),j0=Math.round((S.a-INOFF)/STEP/2);
+  for(let n=k0-4;n<=k0+9;n++)want.add('o'+n);for(let n=j0-3;n<=j0+4;n++)want.add('i'+n);
+  for(const[id,g]of hung)if(!want.has(id)){scene.remove(g);g.traverse(o=>o.material&&[].concat(o.material).forEach(m=>m.dispose()));hung.delete(id)}
+  for(const id of want)if(!hung.has(id))hang(id[0]==='i',+id.slice(1));trim()}
+
+function rehang(){for(const g of hung.values())scene.remove(g);hung.clear();cache.forEach((t,k)=>{if(!t.keep){t.dispose();cache.delete(k)}});dirty=2}
+
+/* camera: S is now, T is where it is going */
+const walkYaw=()=>port?.43:YAW;let port=false,asp=1;
+const S={a:-.068-(calm?0:.55),r:RC,y:YAW,s:.078,f:56.7},T={a:-.068,r:RC,y:YAW,s:.078,f:56.7};let foc=null;
+function size(){const c=$('gallery'),W=c.clientWidth,H=c.clientHeight;if(!W)return;asp=W/H;port=asp<.95;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(W,H,false);cam.aspect=asp;foc?focus(foc.inn,foc.n):walk();S.f=T.f;if(!foc)S.y=T.y;dirty=2;hints()}
+function walk(){foc=null;T.r=RC;T.y=walkYaw();T.s=port?.12:.078;T.f=port?74:asp<1.4?64:56.7}
+function focus(inn,n){const x=what(inn,n),w=x.w||{w:.76,h:1};foc={inn,n,x};T.f=port?72:56.7;const e=1/Math.tan(T.f*Math.PI/360);
+  const d=Math.min(2.7,Math.max(e/(2*.53),w.w*e/asp/(2*(port?.7:.6))));T.a=ang(inn,n);T.r=inn?RI+d:RO-d;T.y=inn?Math.PI/2:-Math.PI/2;T.s=.262}
+function back(){if(!foc)return;const a=ang(foc.inn,foc.n);walk();T.a=a-(port?.62:.44);hints()}
+function look(inn,n){focus(inn,n);hints()}
+function hints(){$('hint').textContent=foc?(touch?'Tap again to read, swipe to step back':'CLICK THE PAINTING TO READ ITS STORY\nSCROLL OR CLICK AWAY TO STEP BACK'):(touch?'Swipe to walk, tap a painting to look closer':'SCROLL OR DRAG TO WALK AROUND\nCLICK A PAINTING TO LOOK CLOSER')}
+let col=-1;function heading(){const x=foc&&foc.x,c=x?(x.w?x.w.ci:x.c):Math.floor(mod(S.a/STEP+(port?3:1.8),36)/6);if(c===col)return;const first=col<0;col=c;const h=$('ttl');h.classList.add('off');setTimeout(()=>{h.textContent=COLS[col].n;h.classList.remove('off')},first?0:220)}
+$('enter').onclick=()=>location.hash='c-'+(col+1);
+const go=x=>x.w?openPrint(x.w.id):location.hash='c-'+(x.c+1);
+
+/* pointer */
+const gl=$('gl'),ray=new THREE.Raycaster(),pt=new THREE.Vector2(),mouse={x:0,y:0,tx:0,ty:0,in:false};
+const pick=(x,y)=>{const b=gl.getBoundingClientRect();pt.set((x-b.left)/b.width*2-1,1-(y-b.top)/b.height*2);ray.setFromCamera(pt,cam);const h=ray.intersectObjects([...[...hung.values()].map(g=>g.userData.box),wIn,wOut])[0];return h&&h.object.userData.x?h.object.userData:null};
+const same=u=>foc&&u&&foc.inn===u.inn&&foc.n===u.n;
+let down=null;
+const step=d=>{if(foc)back();T.a+=d};
+gl.onpointerdown=e=>{if(e.button)return;gl.focus({preventScroll:true});down={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,m:0};gl.setPointerCapture(e.pointerId)};
+gl.onpointermove=e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.in=e.pointerType==='mouse';if(!down)return;const dx=e.clientX-down.lx,dy=e.clientY-down.ly;down.lx=e.clientX;down.ly=e.clientY;down.m=Math.max(down.m,Math.hypot(e.clientX-down.x,e.clientY-down.y));
+  if(down.m>7){gl.classList.add('drag');step((dx-(e.pointerType==='mouse'?0:dy))*(port?.0042:.0017))}};
+gl.onpointerup=e=>{const d=down;down=null;gl.classList.remove('drag');if(!d||d.m>7)return;const u=pick(e.clientX,e.clientY);if(!u)back();else if(same(u))go(u.x);else look(u.inn,u.n)};
+gl.onpointercancel=()=>{down=null;gl.classList.remove('drag')};gl.onpointerleave=()=>{mouse.in=false};
+$('gallery').addEventListener('wheel',e=>{if(scrollY>2||e.ctrlKey)return;e.preventDefault();const d=(Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX)*(e.deltaMode?30:1);step(Math.max(-160,Math.min(160,d))*.00125)},{passive:false});
+const hop=d=>{if(foc)look(foc.inn,foc.n+d);else T.a+=d*STEP};
+$('prev').onclick=()=>hop(-1);$('next').onclick=()=>hop(1);
+gl.onkeydown=e=>{const k=e.key;if(k==='ArrowRight'||k==='ArrowUp')hop(1);else if(k==='ArrowLeft'||k==='ArrowDown')hop(-1);else if(k==='Enter')foc?go(foc.x):look(false,Math.round(T.a/STEP+2));else if(k==='Escape')back();else return;e.preventDefault()};
+
+toRoom=i=>{if(foc)back();const n=(T.a/STEP+1.8)/6,b=Math.floor(n/6)*6+i;walk();T.a=[b-6,b,b+6].map(k=>(k*6-.32)*STEP).sort((x,y)=>Math.abs(x-T.a)-Math.abs(y-T.a))[0];hints()};
+$('light').onclick=()=>{const n=document.documentElement.classList.toggle('night');nt=n?1:0;put('night',n);rehang()};let nt=get('night',false)?1:0;if(nt){document.documentElement.classList.add('night');night.value=1}
+let last=0;
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000);last=t;if(!live)return;
+  const k=calm?1:1-Math.exp(-dt*(foc?4.6:5.2));let mv=0;for(const p in S){const d=T[p]-S[p];mv+=Math.abs(d);S[p]=Math.abs(d)<1e-5?T[p]:S[p]+d*k}
+  if(night.value!==nt){night.value+=(nt-night.value)*(calm?1:Math.min(1,dt*4));if(Math.abs(nt-night.value)<.004)night.value=nt;dirty=2}
+  if(mouse.in&&!touch){const u=pick(mouse.x,mouse.y);gl.classList.toggle('hit',!!u);if(u)$('tip').textContent=!same(u)?'LOOK CLOSER':u.x.w?'READ THE STORY':'OPEN THE ROOM';$('tip').classList.toggle('on',!!u&&!down);mouse.tx+=(mouse.x-mouse.tx)*.22;mouse.ty+=(mouse.y-mouse.ty)*.22;$('tip').style.transform=`translate(${Math.min(mouse.tx+16,innerWidth-190)}px,${mouse.ty+14}px)`}else $('tip').classList.remove('on');
+  const vids=[...hung.values()].some(g=>(g.userData.box.material[4].map||{}).v);
+  if(mv<1e-5&&!dirty&&!vids)return;if(dirty)dirty--;
+  keep();heading();
+    cam.fov=S.f;cam.updateProjectionMatrix();cam.projectionMatrix.elements[9]=-S.s;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+  cam.position.set(Math.cos(S.a)*S.r,0,-Math.sin(S.a)*S.r);cam.rotation.y=S.a+S.y;cam.updateMatrixWorld();R.render(scene,cam)}
+addEventListener('resize',size);route();size();if(!foc)S.y=T.y;requestAnimationFrame(frame);
+/* redraw the wall lettering once the web fonts arrive */
+Promise.all(['600 40px '+title,'500 40px '+serif,'italic 400 40px '+serif,'700 40px '+mono,'400 40px '+mono].map(f=>document.fonts.load(f,'AŌ'))).then(rehang).catch(()=>{});
+window.virsa={S,T,look,back,pick,snap(){Object.assign(S,T);dirty=2}};
+}
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT/.test(e.target.tagName)){e.preventDefault();$('q').focus()}});
+}
+</script>
+</body>
+</html>

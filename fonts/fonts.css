@@ -1,0 +1,14 @@
+@font-face{font-family:'Besley';font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB;src:url(besley-latin-ext-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Besley';font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193;src:url(besley-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Besley';font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB;src:url(besley-latin-ext-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Besley';font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193;src:url(besley-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Besley';font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB;src:url(besley-latin-ext-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Besley';font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193;src:url(besley-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Smooch Sans';font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB;src:url(smooch-sans-latin-ext-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Smooch Sans';font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193;src:url(smooch-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Smooch Sans';font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB;src:url(smooch-sans-latin-ext-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Smooch Sans';font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193;src:url(smooch-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB;src:url(space-mono-latin-ext-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193;src:url(space-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB;src:url(space-mono-latin-ext-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2193;src:url(space-mono-latin-700-normal.woff2) format('woff2')}
